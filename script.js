@@ -1,18 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // --- 1. BURGER MENU LOGIC ---
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     
     if (burgerBtn && mobileMenu) {
-        // Відкриття/закриття при кліку на бургер
+       
         burgerBtn.addEventListener('click', () => {
             burgerBtn.classList.toggle('active');
             mobileMenu.classList.toggle('active');
             document.body.classList.toggle('menu-open');
         });
 
-        // Закриття меню при кліку на будь-яке посилання в меню
         const menuLinks = mobileMenu.querySelectorAll('a');
         menuLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -23,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 2. NAVBAR SCROLL EFFECT ---
+
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
         if (navbar) {
@@ -35,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 3. ANIMATION REVEAL (Intersection Observer) ---
+
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry, i) => {
@@ -50,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     reveals.forEach(el => observer.observe(el));
 
-    // --- 4. ACCORDION LOGIC ---
     document.querySelectorAll('.accordion-trigger').forEach(trigger => {
         trigger.addEventListener('click', () => {
             const parent = trigger.parentElement;
